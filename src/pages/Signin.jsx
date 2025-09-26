@@ -1,0 +1,52 @@
+import React, { useState } from 'react'
+import axios from "axios";
+import { useNavigate } from 'react-router-dom';
+
+const Signin = () => {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const navigate = useNavigate()
+
+  const loginUser = () => {
+    const oldUser = { email, password }
+    axios.post("http://localhost:4565/user/login", oldUser) // keep local for now
+      .then((res) => {
+        console.log("Response:", res.data);
+
+        if (res.data.message === "Login successful") {
+          alert("Welcome back!");
+          // localStorage.token = res.data.user.token
+          localStorage.setItem("token", res.data.user.token);
+          // ✅ Redirect to dashboard, not "/"
+          navigate("/dashboard");
+        } else {
+          alert(res.data.message || "Invalid credentials");
+        }
+      })
+      .catch((err) => {
+        console.error("Error:", err.response ? err.response.data : err);
+        alert("Login failed. Please check your email or password.");
+      });
+  }
+
+  return (
+    <>
+      <h1>Signin to our application again</h1>
+      <input
+        type="email"
+        placeholder='Enter your email'
+        onChange={(e) => setEmail(e.target.value)}
+        name='email'
+      />
+      <input
+        type="password"
+        placeholder='Enter your password'
+        onChange={(e) => setPassword(e.target.value)}
+        name='password'
+      />
+      <button onClick={loginUser}>Signin</button>
+    </>
+  )
+}
+
+export default Signin
