@@ -20,11 +20,11 @@ const Herosection = () => {
     getDashboard()
   }, [])
   let token = localStorage.getItem("token");
-  let url = "http://localhost:4565/user/dashboard"
+  let url = "https://node-render-u7nh.onrender.com/dashboard"
   const getDashboard = () => {
     axios.get(url, {
       headers: {
-        "Authorization": `Bearer ${token}`,
+        "Authorization": `Bearer ${token}`,4565
         "Content-Type": "application/json",
         "Accept": "application/json"
       }

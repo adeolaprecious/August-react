@@ -13,7 +13,7 @@ const Signup = () => {
 
   const addUsers = () => {
     let newUser = { fullName, email, password, profilePicture }
-    axios.post('http://localhost:4565/user/register', newUser)
+    axios.post('https://node-render-u7nh.onrender.com/user/register', newUser)
       .then((res) => {
         console.log('Response:', res.data);
         alert(res.data.message || "Signup successful! Please login");
